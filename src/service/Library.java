@@ -13,7 +13,7 @@ import java.util.Deque;
 import java.util.ArrayDeque;
 import java.util.TreeMap;
 
-public class Library implements Searchable, Borrowable {
+public class Library implements LibraryService{
 
     private Map<String, Book> books;
     private Map<String, Book> sortedCatalog;

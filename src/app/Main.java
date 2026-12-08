@@ -5,6 +5,7 @@ import model.Member;
 import model.Student;
 import model.Transaction;
 import service.Library;
+import service.LibraryService;
 
 import java.util.Scanner;
 import java.util.function.Predicate;
@@ -19,17 +20,17 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         // Create a service.Library object
-        Library library = new Library();
+        LibraryService library = new Library();
         Member member = new Student("service.Library model.Member");
 
         Map<String, Runnable> menu = new HashMap<>();
 
-        menu.put("1", () -> addBook(scanner, library));
-        menu.put("2", () -> searchBook(scanner, library));
+        menu.put("1", () -> addBook(scanner, (Library) library));
+        menu.put("2", () -> searchBook(scanner, (Library) library));
         menu.put("3", () -> library.displayCatalog());
-        menu.put("4", () -> toggleCheckout(scanner, library, member));
+        menu.put("4", () -> toggleCheckout(scanner, (Library) library, member));
         menu.put("5", () -> library.displayAvailableBooks());
-        menu.put("6", () -> reserveBook(scanner, library, member));
+        menu.put("6", () -> reserveBook(scanner, (Library) library, member));
         menu.put("7", () -> library.displayRecentlyReturnedBooks());
         menu.put("8", () -> member.displayBorrowingHistory());
         String choice;
