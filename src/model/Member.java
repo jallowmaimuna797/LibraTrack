@@ -1,3 +1,5 @@
+package model;
+
 import java.util.LinkedList;
 public class Member {
     private String name;
@@ -57,7 +59,7 @@ public class Member {
 
     @Override
     public String toString() {
-        return "Member: " + name +
+        return "model.Member: " + name +
                 ", Borrow Limit: " + borrowLimit +
                 ", Borrowed Books: " + borrowedBooks;
     }

@@ -1,3 +1,5 @@
+package model;
+
 public class Book {
     private String title;
     private String author;
@@ -40,7 +42,7 @@ public class Book {
     // Display book details as a string
     @Override
     public String toString() {
-        return "Book{" +
+        return "model.Book{" +
                 "title='" + title + '\'' +
                 ", author='" + author + '\'' +
                 ", isbn='" + isbn + '\'' +

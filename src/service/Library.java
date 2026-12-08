@@ -1,3 +1,10 @@
+package service;
+
+import model.Book;
+import model.Borrowable;
+import model.Member;
+import model.Searchable;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
@@ -70,7 +77,7 @@ public class Library implements Searchable, Borrowable {
     }
 
     public void displayCatalog() {
-        System.out.println("\nLibrary Catalog (Sorted by Title):");
+        System.out.println("\nservice.Library Catalog (Sorted by Title):");
 
         for (Book book : sortedCatalog.values()) {
             System.out.println(book);
@@ -91,7 +98,7 @@ public class Library implements Searchable, Borrowable {
         Book book = books.get(isbn);
 
         if (book == null) {
-            System.out.println("Book not found.");
+            System.out.println("model.Book not found.");
         } else if (book.isAvailable()) {
             System.out.println("This book is available. No reservation needed.");
         } else {

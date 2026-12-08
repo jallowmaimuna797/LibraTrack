@@ -1,8 +1,13 @@
+package app;
+
+import model.Book;
+import model.Member;
+import model.Student;
+import model.Transaction;
+import service.Library;
+
 import java.util.Scanner;
 import java.util.function.Predicate;
-import java.util.stream.IntStream;
-import java.util.Comparator;
-import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 
@@ -13,9 +18,9 @@ public class Main {
         // Create a Scanner object to get input from the user
         Scanner scanner = new Scanner(System.in);
 
-        // Create a Library object
+        // Create a service.Library object
         Library library = new Library();
-        Member member = new Student("Library Member");
+        Member member = new Student("service.Library model.Member");
 
         Map<String, Runnable> menu = new HashMap<>();
 
@@ -86,7 +91,7 @@ public class Main {
         Book book = new Book(title, author, isbn, true);
         library.addBook(book);
 
-        System.out.println("Book added successfully.");
+        System.out.println("model.Book added successfully.");
     }
 
     // Method for searching for a book
@@ -97,10 +102,10 @@ public class Main {
         Book book = library.findBookByTitle(searchTitle);
 
         if (book != null) {
-            System.out.println("\nBook found!");
+            System.out.println("\nmodel.Book found!");
             System.out.println(book);
         } else {
-            System.out.println("\nBook not found.");
+            System.out.println("\nmodel.Book not found.");
         }
     }
 
@@ -117,20 +122,20 @@ public class Main {
                     library.borrowBook(book);
                     member.borrowBook();
                     member.addTransaction(new Transaction(title, "BORROW"));
-                    System.out.println("Book checked out successfully.");
+                    System.out.println("model.Book checked out successfully.");
                 } else {
                     System.out.println("You have reached your borrowing limit.");
                 }
             } else {
                 library.returnBook(book);
                 member.returnBook();
-                System.out.println("Book returned successfully.");
+                System.out.println("model.Book returned successfully.");
             }
 
             member.addTransaction(new Transaction(title, "RETURN"));
             System.out.println(book);
         } else {
-            System.out.println("Book not found.");
+            System.out.println("model.Book not found.");
         }
     }
     static void reserveBook(Scanner scanner, Library library, Member member) {
